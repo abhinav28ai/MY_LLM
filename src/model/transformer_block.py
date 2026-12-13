@@ -1,8 +1,8 @@
 import torch
 import torch.nn as nn
 
-from multi_head_attention import MultiHeadAttention
-from feed_forward import FeedForward
+from .multi_head_attention import MultiHeadAttention
+from .feed_forward import FeedForward
 class TransformerBlock(nn.Module):
     def __init__(self, embedding_dim, block_size, num_heads, hidden_dim):
         super().__init__()

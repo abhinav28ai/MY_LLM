@@ -1,0 +1,8 @@
+
+Experiment,Learning_Rate,Iterations,Batch_Size,Block_Size,Embedding_Dim,Attention_Heads,Hidden_Dim,Transformer_Layers,Train_Loss,Validation_Loss,Perplexity
+Baseline,0.0003,3000,32,128,32,4,128,2,2.4650,2.5392,12.67
+Experiment 1,0.001,5000,32,128,32,4,128,2,2.1051,2.1869,8.91
+Experiment 2,0.001,5000,32,128,64,4,256,2,1.7897,1.8658,6.46
+Experiment 3,0.001,5000,32,256,64,4,256,2,1.8538,1.9586,7.09
+Experiment 4,0.001,5000,32,128,64,4,256,4,1.5901,1.6499,5.21
+Experiment 5,0.001,5000,32,128,64,8,256,4,1.6895,1.7662,5.85

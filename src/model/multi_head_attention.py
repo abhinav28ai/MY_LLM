@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from attention import Attention
+from .attention import Attention
 class MultiHeadAttention(nn.Module):
     def __init__(self, embedding_dim, block_size, num_heads):
         super().__init__()
@@ -13,6 +13,7 @@ class MultiHeadAttention(nn.Module):
             Attention(self.head_dim, block_size)
             for _ in range(num_heads)
         ])
+        self.projection = nn.Linear(embedding_dim, embedding_dim)
 
     def forward(self, x):
         batch_size, sequence_length, embedding_dim = x.shape
@@ -20,6 +21,7 @@ class MultiHeadAttention(nn.Module):
         x=x.transpose(1,2)
         head_outputs = [head(x[:, i, :, :]) for i, head in enumerate(self.heads)]
         output = torch.cat(head_outputs, dim=-1)
+        output = self.projection(output)
         return output
 if __name__ == "__main__":
     embedding_dim = 32
